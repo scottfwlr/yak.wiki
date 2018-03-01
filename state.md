@@ -4,25 +4,25 @@ entities: {
     users: {
         24: {
             id: 24,
-            full_name: 'Benjamin Franklin',
-            display_name: 'benjamin',
+            fullName: 'Benjamin Franklin',
+            displayName: 'benjamin',
             job_description: 'American inventor',
-            profile_pic_url: 'us-100-dollar-note.png',
+            profilePicUrl: 'us-100-dollar-note.png',
             channels: [5],
             messages: [305],
             reactions: [4107],
-            received_reactions: [4103]
+            receivedReactions: [4103]
         },
         30: {
             id: 30,
-            full_name: 'Kanye West',
-            display_name: 'Ye',
-            job_description: 'Musical innovator',
-            profile_pic_url: 'kanye-throne.jpg',
+            fullName: 'Kanye West',
+            displayName: 'Ye',
+            jobDescription: 'Musical innovator',
+            profilePicUrl: 'kanye-throne.jpg',
             channels: [5, 8],
             messages: [306, 307],
             reactions: [4103],
-            received_reactions: [4107]
+            receivedReactions: [4107]
         },
     },
     channels: {
@@ -80,18 +80,18 @@ entities: {
     }
 },
 errors: {
-    main-app: {
-        text-entry: ['message can\'t be blank', 'message too long'],
+    mainApp: {
+        textEntry: ['message can\'t be blank', 'message too long'],
         channel-permission: ['you don\'t have permission to join this channel']
     },
     session: {
-        sign-in: ['username or password invalid'],
-        sign-up: ['username invalid', 'username taken', 'password too short'],
-        must-sign-in: ['you need to be logged in to do that']
+        signIn: ['username or password invalid'],
+        signUp: ['username invalid', 'username taken', 'password too short'],
+        mustSignIn: ['you need to be logged in to do that']
     }
 },
 ui: {
-    current-channel: 'general',
-    contents-of-text-input: 'hey everybody, how are y'
+    currentChannel: 'general',
+    contentsOfTextInput: 'hey everybody, how are y'
 }
 ```
