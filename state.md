@@ -6,7 +6,7 @@ entities: {
             id: 24,
             fullName: 'Benjamin Franklin',
             displayName: 'benjamin',
-            job_description: 'American inventor',
+            jobDescription: 'American inventor',
             profilePicUrl: 'us-100-dollar-note.png',
             channels: [5],
             messages: [305],
