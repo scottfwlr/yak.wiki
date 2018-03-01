@@ -82,7 +82,7 @@ entities: {
 errors: {
     mainApp: {
         textEntry: ['message can\'t be blank', 'message too long'],
-        channel-permission: ['you don\'t have permission to join this channel']
+        channelPermission: ['you don\'t have permission to join this channel']
     },
     session: {
         signIn: ['username or password invalid'],
