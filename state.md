@@ -1,5 +1,5 @@
 ## Sample state
-```js
+```elixir
 entities: {
     users: {
         24: {
