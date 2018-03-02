@@ -51,10 +51,15 @@ _Alternatively:_
 ### Session
 
 - HeaderContainer
-  - Logo
-  - NavBar
-    - NavBarItem
+  - Header
+    - Logo
+    - NavBar
+      - NavBarItem
 
-- FormContainer
-  - Form 
-TOCONTINUE
+- Main
+  - SessionErrorContainer
+    - ErrorList (n.b. not a "SessionErrorList", i.e. same presentational error list with different containers)
+  - FormContainer
+    - Instructions
+    - Form
+    - FormNav (recover email, etc)
