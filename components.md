@@ -13,10 +13,10 @@
 
 #### Sidebar
 - WorkspaceProfileSettingsEtc 
-- ReadsAndThreads 
+- UnreadsAndThreads
 - ChannelListContainer
   - ChannelList
-  - ChannelListItem
+  - ChannelListItem (#general, #random, etc)
 
 #### Header 
 - ChannelInfoContainer
@@ -29,13 +29,32 @@
 
 #### LiveChat
 - LiveChatContainer
-  - MessageSpielContainer
-  - TOCONTINUE
+  - MessageBundleContainer
+    - MessageBundle (e.g. how Slack gathers up consecutive messages from the same person)
+      - ProfilePic
+      - Byline
+      - Message
+
+_Alternatively:_
+- LiveChatContainer
+  - MessageContainer
+    - UserInfo (conditionally rendered if the message above this one is not from the same person)
+      - ProfilePic
+      - Byline
+    - Message
 
 #### TypingBox
 
-TOCONTINUE
+- TypingBox (to start with; may turn into more involved UI component later)
+
 
 ### Session
 
+- HeaderContainer
+  - Logo
+  - NavBar
+    - NavBarItem
+
+- FormContainer
+  - Form 
 TOCONTINUE
