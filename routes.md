@@ -42,7 +42,7 @@
     - (joins the specified channel)
 - `DELETE /api/channels/:id/leave` 
     - (leaves the specified channel)
-  - although `/join` and `/leave` affect the **ChannelMemberships** table, they are routed underneath `/channels` to provide a channel id (that will accompany the user id from `current_user`)
+- although `/join` and `/leave` affect the **ChannelMemberships** table, they are routed underneath `/channels` to provide a channel id (that will accompany the user id from `current_user`)
 
 
 **Messages**
