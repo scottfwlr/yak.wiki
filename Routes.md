@@ -11,8 +11,10 @@
 ## Backend
 **Sessions:**
 - `POST /api/session`
+  - (sign in)
 - `DELETE /api/session`
-- (perhaps these will change when I learn front-end auth)
+  - (sign out)
+
 
 **Users**
 - `GET /api/users` 
