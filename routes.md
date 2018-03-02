@@ -27,14 +27,14 @@
 **Channels**
 - `GET /api/channels` 
     - (all channels the user is in; basic info)
+    - private channels are just channels that only show up for certain users, so filtering on authenticatedness is done here
 - `GET /api/channels/:id` 
-    - (the workhorse endpoint: gets messages and `includes` users and reactions, for )
+    - (the workhorse endpoint: gets messages, `includes`ing users and reactions, for a given channel)
 - `POST /api/channels` 
     - (create new channel)
 - `DELETE /api/channels/:id` 
     - (archive a channel, slack's version of deleting)
-- _private channels are just channels that only show up for certain users, so filtering on authenticatedness is done here_
-  - _direct messages are just instances of private channels that happen to have only two members_
+- direct messages are just instances of private channels that happen to have only two members 😎 
 
 
 **ChannelMemberships**
@@ -52,12 +52,12 @@
     - (edit a message)
 - `DELETE /api/messages/:id` 
     - (delete a message)
-- _no `GET`, you only ever view messages in the context of a channel_
+- no `GET`, you only ever view messages in the context of a channel
 
 **Reactions**
 - `POST /api/reactions` 
     - (react to something)
 - `DELETE /api/reactions/:id` 
     - (undo the reaction)
-- _no `GET`, you only ever view reactions in the context of a message_
-- _no `PATCH`, reactions are atomic_  
+- no `GET`, you only ever view reactions in the context of a message
+- no `PATCH`, reactions are atomic
