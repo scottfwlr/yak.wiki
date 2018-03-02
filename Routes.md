@@ -9,7 +9,7 @@
     - (the workhorse frontend route, basically everything happens here. ideally use human-readable unique slugs based on channel name - e.g. `/channels/general`, `/channels/antiemo`, etc - instead of ids, if that's possible/practical)
 
 ## Backend
-**Sessions:**
+**Sessions**
 - `POST /api/session`
   - (sign in)
 - `DELETE /api/session`
