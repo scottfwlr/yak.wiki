@@ -1,15 +1,17 @@
 ## MVP features
 
 
-1. ### User Authentication
-2. ### Production README
-3. ### Hosting on Heroku
-4. ### Live chat
-5. ### Channels
-6. ### Direct Messaging
-7. ### Teams / multi-person DM
-8. #### Bonus: Search Messages
-9. #### Bonus: Notifications
+1. ###  User Authentication
+2. ###  Production README
+3. ###  Hosting on Heroku
+4. ###  Live chat
+5. ###  Channels
+6. ###  Direct Messaging
+7. ###  Teams / multi-person DM
+8. ####  Bonus: Search Messages
+9. ####  Bonus: Notifications
+
+---
 
 alternative proposal:
 
