@@ -1,25 +1,25 @@
 ## MVP features
 
 
-- ### User Authentication
-- ### Production README
-- ### Hosting on Heroku
-- ### Live chat
-- ### Channels
-- ### Direct Messaging
-- ### Teams / multi-person DM
-- #### Bonus: Search Messages
-- #### Bonus: Notifications
+1 ### User Authentication
+2 ### Production README
+3 ### Hosting on Heroku
+4 ### Live chat
+5 ### Channels
+6 ### Direct Messaging
+7 ### Teams / multi-person DM
+8 #### Bonus: Search Messages
+9 #### Bonus: Notifications
 
 alternative proposal:
 
-- User Authentication
-- Production README
-- Hosting on Heroku
-- Live chat
-- Channels
-- Direct Messaging + Team DM
-- Reactions 
-- _Bonus:_ Search Messages
-- _Bonus:_ Notifications
-- _Bonus:_ Workspaces + Workspace switching
+1 User Authentication
+2 Production README
+3 Hosting on Heroku
+4 Live chat
+5 Channels
+6 Direct Messaging + Team DM
+7 Reactions 
+8 _Bonus:_ Search Messages
+9 _Bonus:_ Notifications
+10 _Bonus:_ Workspaces + Workspace switching
