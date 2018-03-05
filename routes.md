@@ -1,10 +1,10 @@
 # Routes
 
 ## Frontend
-
+- `/`
+  - check for session, redirect to login/signup or the chat as appropriate
 - `/login`
 - `/signup`
-- Live Chat "page"
 - `/channels/:id` 
   - (the workhorse frontend route, most of the user's time will be spent here)
 
