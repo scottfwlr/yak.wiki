@@ -5,7 +5,7 @@
 
 ### [Yak]()
 
-- [MVP list](mvps)
+- [MVP list](mvp-list)
 - [Schema](schema)
 - [Routes](routes)
 - [Sample state](state)
