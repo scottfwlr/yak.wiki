@@ -3,7 +3,7 @@
 ## a Slack clone
 
 
-### [Yak]()
+### [Yak](https://scottfwlr-yak.herokuapp.com/) (heroku)
 
 - [MVP list](mvp-list)
 - [Schema](schema)
