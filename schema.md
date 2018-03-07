@@ -1,7 +1,8 @@
 ## Database schema
 
 **Users** have:
-- Full name (required)
+- Email (required)
+- Full name (optional)
 - Display name (optional)
 - Job description (optional)
 - Profile pic (url, optional / have default)
