@@ -1,11 +1,16 @@
 ## Database schema
 
-**Users** have:
-- Email (required)
-- Full name (optional)
-- Display name (optional)
-- Job description (optional)
-- Profile pic (url, optional / have default)
+
+
+### Users
+
+| **field** | **type** | **description** | **required?** | **indexed?** | **unique?** |
+| --- | --- | --- | --- | --- | --- |
+| `id` | integer | The primary key | required | indexed | unique |
+| `email` | string | A valid email address | required | indexed | unique |
+| `display_name` | string | An `@name` for mentions |  | | unique |
+| `job_description` | text | Short profile bio |  | | |
+| `profile_pic_url` | string | Link to profile picture image |  | | |
 
 **Users** also:
 - _Have many_ channels that they are in (via _ChannelMemberships_)
@@ -14,35 +19,53 @@
 
 ___
 
-**Channels** have:
-- Name (required)
-- Purpose (optional)
+### Channels
 
+| **field** | **type** | **description** | **required?** | **indexed?** | **unique?** |
+| --- | --- | --- | --- | --- | --- |
+| `id` | integer | The primary key | required | indexed | unique |
+| `name` | string | Title of channel | required | indexed | unique |
+| `purpose` | text | Short channel description | 
 **Channels** also:
 - _Have many_ members subscribed (via _ChannelMemberships_)
 - _Have many_ messages that they contain
 
 ___
 
-**ChannelMemberships**
- - a join table that represents users joining channels
+### ChannelMemberships
+
+A join table, representing users joining channels
+
+| **field** | **type** | **description** | **required?** | **indexed?** | **unique?** |
+| --- | --- | --- | --- | --- | --- |
+| `id` | integer | The primary key | required | indexed | unique |
+| `user_id` | integer | The joining user (foreign key to **users**) | required | indexed | |
+| `channel_id` | integer | The channel being joined (foreign key to **channels**) | required | indexed | |
 
 ___
 
-**Messages** have:
-- Text (required)
+
+### Messages
+
+| **field** | **type** | **description** | **required?** | **indexed?** | **unique?** |
+| --- | --- | --- | --- | --- | --- |
+| `id` | integer | The primary key | required | indexed | unique |
+| `text` | text | The content of the message | required | | |
+| `author_id` | integer | The user posting the message (foreign key to **users**) | required | indexed | |
+| `channel_id` | integer | The channel posted in (foreign key to **channels**) | required | indexed | |
 
 **Messages** also:
-- _Belong to_ an author who posted them
-- _Belong to_ a channel they were in
 - _Have many_ reactions from other users
 
 ___
 
-**Reactions** have:
-- Emoji (required)
+### Reactions
+| **field** | **type** | **description** | **required?** | **indexed?** | **unique?** |
+| --- | --- | --- | --- | --- | --- |
+| `id` | integer | The primary key | required | indexed | unique |
+| `emoji` | string(?) | The emoji | required | | |
+| `author_id` | integer | The user reacting (foreign key to **users**) | required | indexed | |
+| `message_id` | integer | The message reacted to (foreign key to **messages**) | required | indexed | |
 
 **Reactions** also:
-- _Belong to_ a message
-- _Belong to_ a user who made them
 - _Have one_ recipient (via its _message_'s _author_)
