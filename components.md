@@ -8,8 +8,8 @@
 ### MainChat
 - Sidebar
 - Header
-- LiveChat
-- TypingBox
+- ChatWindow
+- ChatBar
 
 #### Sidebar
 - WorkspaceProfileSettingsEtc 
@@ -27,26 +27,15 @@
   - SearchBar
     - TextInput
 
-#### LiveChat
-- LiveChatContainer
-  - MessageBundleContainer
-    - MessageBundle (e.g. how Slack gathers up consecutive messages from the same person)
-      - ProfilePic
-      - Byline
-      - Message
+#### ChatWindow
+- ChatWindowContainer (connected)
+  - MessagesBox
+    - FirstMessage (author and message props)
+    - Message (just message prop)
 
-_Alternatively:_
-- LiveChatContainer
-  - MessageContainer
-    - UserInfo (conditionally rendered if the message above this one is not from the same person)
-      - ProfilePic
-      - Byline
-    - Message
-
-#### TypingBox
-
-- TypingBox (to start with; may turn into more involved UI component later)
-
+#### ChatBar
+  - ChatBarTypingSpace
+    - ChatBarTextInput (controlled component)
 
 ### Session
 
