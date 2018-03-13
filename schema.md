@@ -31,7 +31,7 @@ ___
 | --- | --- | --- | --- | --- | --- |
 | `id` | integer | The primary key | required | indexed | unique |
 | `name` | string | Title of channel | required | indexed | unique |
-| `purpose` | text | Short channel description | 
+| `purpose` | text | Short channel description | | | |
 **Channels** also:
 - _Have many_ members subscribed (via _ChannelMemberships_)
 - _Have many_ messages that they contain
