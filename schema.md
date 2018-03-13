@@ -7,10 +7,16 @@
 | **field** | **type** | **description** | **required?** | **indexed?** | **unique?** |
 | --- | --- | --- | --- | --- | --- |
 | `id` | integer | The primary key | required | indexed | unique |
+| `password_digest` | string | The hash of the user's password | required | indexed | |
+| `session_token` | string | The user's authenticated session | required | indexed | unique |
 | `email` | string | A valid email address | required | indexed | unique |
-| `display_name` | string | An `@name` for mentions |  | | unique |
+| `full_name` | string | The user's full name for profiles, etc | | | |
+| `display_name` | string | An `@name` for mentions | | | |
 | `job_description` | text | Short profile bio |  | | |
 | `profile_pic_url` | string | Link to profile picture image |  | | |
+| `created_at` | datetime | When the account was created | required | | |
+| `updated_at` | datetime | When the account was last updated | required | | |
+
 
 **Users** also:
 - _Have many_ channels that they are in (via _ChannelMemberships_)
@@ -53,6 +59,8 @@ ___
 | `text` | text | The content of the message | required | | |
 | `author_id` | integer | The user posting the message (foreign key to **users**) | required | indexed | |
 | `channel_id` | integer | The channel posted in (foreign key to **channels**) | required | indexed | |
+| `created_at` | datetime | When the message was created | required | | |
+| `updated_at` | datetime | When the message was last updated | required | | |
 
 **Messages** also:
 - _Have many_ reactions from other users
