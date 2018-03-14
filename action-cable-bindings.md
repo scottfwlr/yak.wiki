@@ -131,15 +131,18 @@ this.dispatch(action(data.message));
 ```js
 // chat.jsx
 import { connect } from 'react-redux';
+import subscriber from 'util/action_cable_util';
 
 class MainChat extends React.Component {
   constructor({ dispatch }) {
-    App.subscribeTo = subscribeTo(dispatch, 'MessagesChannel');
+    App.subscribeTo = subscriber(dispatch, 'MessagesChannel');
   }
 
   componentDidMount() {
     App.main = App.subscribeTo('main');
   }
+
+  render() { ... }
 }
 
 export default connect()(MainChat);
@@ -147,7 +150,7 @@ export default connect()(MainChat);
 
 
 // action_cable_util.js
-const subscribeTo = (dispatch, channel) => (room) => {
+const subscriber = (dispatch, channel) => (room) => {
   return App.cable.subscriptions.create({ channel, room }, {
     connected: () => console.log('we connected'),
     disconnected: () => console.log('we disconnected'),
@@ -167,7 +170,7 @@ const subscribeTo = (dispatch, channel) => (room) => {
   });
 };
 
-export default connect()(subscribeTo);
+export default subscriber;
 ```
 
 
