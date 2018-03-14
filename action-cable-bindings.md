@@ -43,15 +43,9 @@ const subscribeTo = (channel, room) => {
     connected: () => console.log('we connected'),
     disconnected: () => console.log('we disconnected'),
     // received: () => define in the Chat component for proper bindings 
-    newMessage: function(text) {
-      return this.perform('new_message', { text });
-    },
-    editMessage: function(id, text) {
-      return this.perform('edit_message', { id, text });
-    },
-    deleteMessage: function(id) {
-      return this.perform('delete_message', { id });
-    }
+    newMessage: function(text) { ... },
+    editMessage: function(id, text) { ... },
+    deleteMessage: function(id) { ... }
   });
 };
 
@@ -131,46 +125,53 @@ this.dispatch(action(data.message));
 ```js
 // chat.jsx
 import { connect } from 'react-redux';
-import subscriber from 'util/action_cable_util';
+import createCableSubscriber from 'util/action_cable_util';
 
-class MainChat extends React.Component {
-  constructor({ dispatch }) {
-    App.subscribeTo = subscriber(dispatch, 'MessagesChannel');
-  }
 
-  componentDidMount() {
-    App.main = App.subscribeTo('main');
-  }
+const MainChat = ({ dispatch }) => {
+  createCableSubscriber(dispatch, 'MessagesChannel');
+  App.subscribeTo('general');
+  dispatch(requestChannels());
+  return (
+    <main>
+      <Header />
+      <ChatWindow />
+      <ChatBox />
+    </main>
+  );
+};
 
-  render() { ... }
-}
 
 export default connect()(MainChat);
 
 
 
 // action_cable_util.js
-const subscriber = (dispatch, channel) => (room) => {
-  return App.cable.subscriptions.create({ channel, room }, {
-    connected: () => console.log('we connected'),
-    disconnected: () => console.log('we disconnected'),
-    received: (data) => { 
-      const action = JSON.parse(data); // {type: 'RECEIVE_MESSAGE', message: {...} }, etc
-      dispatch(action);
-    }, 
-    newMessage: function(text) {
-      return this.perform('new_message', { text });
-    },
-    editMessage: function(id, text) {
-      return this.perform('edit_message', { id, text });
-    },
-    deleteMessage: function(id) {
-      return this.perform('delete_message', { id });
-    }
-  });
+const createCableSubscriber = (dispatch, channel) => {
+  App.channels = {};
+
+  App.subscribeTo = (room) => {
+    App.channels[room] = 
+    App.cable.subscriptions.create({ channel, room }, {
+      connected: () => console.log('we connected'),
+      disconnected: () => console.log('we disconnected'),
+      received: data => dispatch(JSON.parse(data)),
+      newMessage: function(text) { ... },
+      editMessage: function(id, text) { ... },
+      deleteMessage: function(id) { ... }
+    });
+  };
+
+  App.unsubscribeAll = () => {
+    Object.values(App.channels).forEach(channel => {
+      channel.unsubscribe();
+    })
+    App.channels = {};
+  }
 };
 
-export default subscriber;
+export default createCableSubscriber;
+
 ```
 
 
