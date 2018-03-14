@@ -86,11 +86,11 @@ const mapDispatchToProps = (dispatch) => ({
 connect(mapStateToProps, mapDispatchToProps)(Component);
 ```
 
-That `connect` call is passing an object that looks like `{ property: {...}, actionCreator: f actionCreator }` as an argument to the Component's constructor. Since Component's constructor conventionally takes a `props` argument, we call this "mapping state and dispatch to props".
+That `connect` call is passing an object that looks like `{ property: {...}, actionCreator: f actionCreator }` as an argument to the Component's constructor. 
 
 So, if I did something like this:
 ```js
-const mapDispatchToArgumentObject = (dispatch) => ({
+const mapDispatchToProps = (dispatch) => ({
   receiveUser: (user) => dispatch(receiveUser(user)),
   receiveChannel: (channel) => dispatch(receiveChannel(channel)),
   receiveMessage: (message) => dispatch(receiveMessage(message)),
@@ -98,23 +98,24 @@ const mapDispatchToArgumentObject = (dispatch) => ({
   receiveError: (message) => dispatch(receiveError(message))
 })
 
-connect(null, mapDispatchToArgumentObject)(subscribeTo);
+connect(null, mapDispatchToProps)(Chat);
 ```
 
-...then `subscribeTo` would receive an argument object that looked like this:
+...then `subscribeTo(this.props)`, called inside `Chat`, would receive an argument object that looked like this:
 ```js
 {
   receiveUser: f dispatch(receiveUser(...)), 
   receiveChannel: f dispatch(receiveChannel(...)),
   receiveMessage: f dispatch(receiveMessage(...)),
   deleteMessage: f dispatch(deleteMessage(...)),
-  receiveError: f dispatch(receiveError(...))
+  receiveError: f dispatch(receiveError(...)),
+  ...
 }
 ```
 
 ...which we could save as `this.actionsMap` - and _then_ we could call `this.actionsMap[action](message)` in the _ActionCable subscription_'s context, instead of `this.props[action](message)` in the _component_'s context.
 
-*But we can do better.* As it turns out, if you don't provide a `mapDispatchToProps` object to `connect`, it will just pass _`dispatch` itself_ as an argument object that looks like `{ dispatch: dispatch }`. So our ActionCable subscription could just hold on to the dispatcher directly. This would maybe let us do something like:
+*But we can do better.* As it turns out, if you don't provide a `mapDispatchToProps` object to `connect`, it will just pass _`dispatch` itself_, as an argument object that looks like `{ dispatch: dispatch }`. So our ActionCable subscription could just hold on to the dispatcher directly. This would maybe let us do something like:
 ```js
 // data = { action: "receiveMessage", message: "..." }
 // this.actions = { receiveMessage: f receiveMessage, ... }
@@ -128,9 +129,25 @@ this.dispatch(action(data.message));
 **What if we just dispatch our data object?**
 
 ```js
+// chat.jsx
 import { connect } from 'react-redux';
 
-const subscribeTo = ({ dispatch }) => ({ channel, room }) => {
+class MainChat extends React.Component {
+  constructor({ dispatch }) {
+    App.subscribeTo = subscribeTo(dispatch, 'MessagesChannel');
+  }
+
+  componentDidMount() {
+    App.main = App.subscribeTo('main');
+  }
+}
+
+export default connect()(MainChat);
+
+
+
+// action_cable_util.js
+const subscribeTo = (dispatch, channel) => (room) => {
   return App.cable.subscriptions.create({ channel, room }, {
     connected: () => console.log('we connected'),
     disconnected: () => console.log('we disconnected'),
